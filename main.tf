@@ -5,5 +5,14 @@ resource "aws_ec2_secondary_network" "ec2_secondary_networks" {
   network_type    = each.value.network_type
   region          = each.value.region
   tags            = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
